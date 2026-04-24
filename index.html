@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Gestión de pedidos para remisería — panel del operador." />
+  <title>Central · Remisería</title>
+
+  <!-- Tipografías con carácter: Fraunces (display) + DM Sans (UI) + JetBrains Mono (datos) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <h1 class="brand-title">Central <em>Remisería</em></h1>
+    </div>
+    <div class="meta" aria-live="polite">
+      <span class="clock" id="clock">--:--</span>
+      <span class="divider" aria-hidden="true">·</span>
+      <span class="date" id="date">—</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ============ COLUMNA PEDIDOS ============ -->
+    <section class="col col-pedidos" aria-labelledby="pedidos-heading">
+      <header class="col-header">
+        <h2 id="pedidos-heading">Pedidos</h2>
+        <span class="count" id="pedidos-count">0 activos</span>
+      </header>
+
+      <form id="pedido-form" class="card card-form" autocomplete="off">
+        <h3 class="form-title">Nuevo pedido</h3>
+        <div class="field-grid">
+          <label class="field">
+            <span>Cliente</span>
+            <input name="cliente" type="text" required maxlength="60" autofocus />
+          </label>
+          <label class="field">
+            <span>Teléfono</span>
+            <input name="telefono" type="tel" inputmode="tel" maxlength="30" />
+          </label>
+          <label class="field field-wide">
+            <span>Dirección</span>
+            <input name="direccion" type="text" required maxlength="120" />
+          </label>
+          <label class="field field-wide">
+            <span>Observaciones <em>(opcional)</em></span>
+            <input name="observaciones" type="text" maxlength="140" />
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary">
+          Registrar pedido
+          <kbd>↵</kbd>
+        </button>
+      </form>
+
+      <div class="pedidos-list" id="pedidos-list" role="list"></div>
+
+      <details class="finalizados">
+        <summary>
+          <span>Finalizados hoy</span>
+          <span class="count-inline" id="finalizados-count">0</span>
+        </summary>
+        <div class="finalizados-list" id="finalizados-list"></div>
+        <button class="btn btn-ghost btn-sm" id="limpiar-finalizados" type="button">
+          Limpiar historial del día
+        </button>
+      </details>
+    </section>
+
+    <!-- ============ COLUMNA CHOFERES ============ -->
+    <aside class="col col-choferes" aria-labelledby="choferes-heading">
+      <header class="col-header">
+        <h2 id="choferes-heading">Choferes</h2>
+        <span class="count" id="disponibles-count">0 disponibles</span>
+      </header>
+
+      <form id="chofer-form" class="card card-form card-form-compact" autocomplete="off">
+        <div class="field-row">
+          <label class="field">
+            <span>Nombre</span>
+            <input name="nombre" type="text" required maxlength="40" />
+          </label>
+          <label class="field field-narrow">
+            <span>Móvil N°</span>
+            <input name="movil" type="text" required maxlength="10" />
+          </label>
+        </div>
+        <button type="submit" class="btn btn-secondary">Agregar chofer</button>
+      </form>
+
+      <ul class="choferes-list" id="choferes-list"></ul>
+    </aside>
+  </main>
+
+  <!-- Toast de feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="footer">
+    <span>Datos guardados localmente en este navegador.</span>
+    <button type="button" class="btn btn-link" id="exportar">Exportar respaldo</button>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
